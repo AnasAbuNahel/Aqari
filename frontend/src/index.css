@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Desert dusk: sand paper, night-navy ink, terracotta accent. */
+:root {
+  --bg: #faf6ef;
+  --card: #ffffff;
+  --ink: #1b2340;
+  --muted: #6b6f80;
+  --line: #ece4d6;
+  --brand: #1b2340;
+  --brand-ink: #faf6ef;
+  --accent: #c8553d;
+  --accent-soft: #fbe9e2;
+  --gold: #b8862b;
+  --ok: #15803d;
+  --bad: #b42318;
+}
+.dark {
+  --bg: #0f1220;
+  --card: #171b2e;
+  --ink: #eef0f7;
+  --muted: #9aa0b8;
+  --line: #262b45;
+  --brand: #e9a36b;
+  --brand-ink: #1b1306;
+  --accent: #f08a6c;
+  --accent-soft: #3a2420;
+  --gold: #e0b25b;
+  --ok: #4ade80;
+  --bad: #f87171;
+}
+
+@theme inline {
+  --font-sans: "Readex Pro", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-bg font-sans text-ink; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+}
+
+@utility num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+@utility card { @apply rounded-2xl border border-line bg-card; }
+@utility field { @apply w-full rounded-xl border border-line bg-card px-3 py-2.5 text-sm text-ink outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20; }
+@utility label { @apply mb-1 block text-xs font-medium text-muted; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-accent text-white hover:brightness-95; }
+@utility btn-dark { @apply btn bg-brand text-brand-ink hover:opacity-90; }
+@utility btn-ghost { @apply btn border border-line bg-card hover:border-accent; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-card px-3 py-1 text-xs; }
+@utility container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+
+.leaflet-container { font-family: inherit; border-radius: 1rem; background: var(--line); }
+.dark .leaflet-tile-pane { filter: brightness(0.75) contrast(1.1) saturate(0.7); }
+.price-pin { background: var(--brand); color: var(--brand-ink); border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 12px rgb(0 0 0 / .25); border: 2px solid var(--card); transform: translate(-50%, -50%); width: max-content; }
+.price-pin.active { background: var(--accent); color: #fff; z-index: 1000; }

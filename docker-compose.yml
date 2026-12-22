@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: aqari
+      POSTGRES_USER: aqari
+      POSTGRES_PASSWORD: aqari
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aqari"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-change-me-in-production-please-use-a-long-random-value}
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,backend
+      DATABASE_URL: postgres://aqari:aqari@db:5432/aqari
+      CSRF_TRUSTED_ORIGINS: http://localhost:8080
+      SECURE_SSL_REDIRECT: "False"
+      NUM_PROXIES: "1" # nginx in front
+      JWT_COOKIE_SECURE: "False" # local http only; keep True behind HTTPS
+      MEDIA_ROOT: /app/media
+      SEED_DEMO: ${SEED_DEMO:-1}
+    volumes: [media:/app/media]
+    depends_on:
+      db: { condition: service_healthy }
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    volumes: [media:/media:ro] # nginx serves listing photos straight from the shared volume
+    depends_on: [backend]
+
+volumes:
+  pgdata:
+  media:
